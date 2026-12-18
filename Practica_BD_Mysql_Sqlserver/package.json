@@ -1,0 +1,24 @@
+{
+  "name": "acessos-lab-api",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/server.js",
+"scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start:main": "node --env-file=.env src/server-mssql.js",
+    "start:alt": "node --env-file=.env src/server-mysql.js",
+    "dev": "concurrently -n MAIN,ALT -c blue,green \"node --env-file=.env --watch src/server-mssql.js\" \"node --env-file=.env --watch src/server-mysql.js\"",
+    "start": "concurrently -n MAIN,ALT -c blue,green \"npm run start:main\" \"npm run start:alt\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mssql": "^12.8.5",
+    "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
